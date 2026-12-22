@@ -4,5 +4,5 @@ Disallow: /maison-dor/admin/
 Disallow: /maison-dor/account/
 Disallow: /maison-dor/checkout/
 
-Host: https://juad4x-rgb.github.io/maison-dor/
-Sitemap: https://juad4x-rgb.github.io/maison-dor/sitemap.xml
+Host: https://maison-dor.github.io/maison-dor/
+Sitemap: https://maison-dor.github.io/maison-dor/sitemap.xml
