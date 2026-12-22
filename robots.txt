@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /maison-dor/admin/
+Disallow: /maison-dor/account/
+Disallow: /maison-dor/checkout/
+
+Host: https://juad4x-rgb.github.io/maison-dor/
+Sitemap: https://juad4x-rgb.github.io/maison-dor/sitemap.xml
