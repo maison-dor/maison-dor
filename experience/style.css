@@ -162,3 +162,26 @@ html.embedded{overscroll-behavior:auto}
 .changing .copy{transition:none}
 .themed .titles:before{background:radial-gradient(ellipse,rgba(20,9,14,calc(.17 + .64 * var(--gate,0))) 0%,transparent 73%)}
 .themed .copy{text-shadow:0 1px 4px #090408,0 0 13px #100615ab}
+
+/* The opening accompanies the bottle. The heart sits inside the portal,
+   then the base emerges in the cloud of perfume. */
+#ingredient{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#ingredient>div{
+  position:absolute;left:50%;top:50%;width:min(30vh,52vw);aspect-ratio:1;
+  background-repeat:no-repeat;background-size:300% 300%;opacity:0;
+  filter:drop-shadow(0 .9vh 1.1vh #180b0a6e) drop-shadow(0 0 1.1vh #ffde954a)
+}
+#ingredient .opening{
+  left:min(78%,calc(50% + 22vh));top:70%;width:min(22vh,32vw)
+}
+#ingredient .base{top:55%;width:min(33vh,53vw)}
+@media(min-aspect-ratio:1001/1000){
+  html:not(.embedded) #ingredient .opening{top:68%;left:calc(50% + 23vh)}
+  html:not(.embedded) #ingredient .base{top:50%}
+}
+
+/* A direct link can start with any scent. Wait for its title and first frame. */
+@media(scripting:enabled){
+  html:not(.embedded):not([data-ready]){background:#17110d url(assets/monogram.svg) center / 56px auto no-repeat fixed}
+  html:not(.embedded):not([data-ready]) #stage{visibility:hidden}
+}

@@ -1,4 +1,4 @@
-// Keep the original gallery and controls available until the player renders a frame.
+// Reveal the player after its first frame, or restore the original gallery on failure.
 import {fragrances,findScent} from './catalog.js';
 
 const story=new URL('./',import.meta.url);
@@ -30,8 +30,12 @@ function stepButton(film,label,mark,step){
   };
   return b;
 }
+function fail(host){
+  failed.add(host);
+  host.classList.add('dar-film-failed');
+}
 function release(film,unavailable=false){
-  if(unavailable)failed.add(film.host);
+  if(unavailable)fail(film.host);
   clearTimeout(film.timeout);
   film.observer.disconnect();
   film.host.classList.remove('dar-film-on','dar-film-off','dar-film-loading');
@@ -41,7 +45,7 @@ function release(film,unavailable=false){
 function mount(host,item,carousel,en){
   const frame=document.createElement('iframe');
   frame.className='dar-inline-film'+(carousel?' dar-collection':'');
-  frame.src=story.href+'?embedded&scent='+item.slug+(carousel?'&collection':'')+(en?'&en':'');
+  frame.src=story.href+'?embedded&notes=2&scent='+item.slug+(carousel?'&collection':'')+(en?'&en':'');
   frame.setAttribute('allow','autoplay');
   const controls=document.createElement('div');
   controls.className='dar-film-controls';
@@ -113,11 +117,13 @@ function refresh(){
   if(current&&(current.host!==host||!current.frame.isConnected||!item||current.en!==en||(!swap&&current.item!==item))){
     release(current);
   }
-  if(!host||failed.has(host)||!item||!('IntersectionObserver' in window))return;
+  if(!host||failed.has(host)||!item)return;
+  if(!('IntersectionObserver' in window)){fail(host);return}
   if(!host.querySelector('.dar-interactive-photo[data-gallery-ready]'))return;
   if(!styles){
     styles=document.createElement('link');styles.rel='stylesheet';styles.href=new URL('store.css',story);
     styles.onload=refresh;
+    styles.onerror=()=>{styles=null;fail(host)};
     document.head.append(styles);
   }
   if(!styles.sheet)return;

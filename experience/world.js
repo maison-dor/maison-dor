@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {makeBottle} from './flacon.js';
-import {atmosphere,iceSurface,portal,shards,stardust} from './effects.js';
+import {atmosphere,iceSurface,portal,shards,stardust} from './effects.js?notes=2';
 
 export async function makeWorld(canvas,context,scent,previous){
   const renderer=previous?.renderer||new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});

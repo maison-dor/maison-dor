@@ -7,8 +7,7 @@ export async function fallback(view,scent){
   view.after(canvas);
   const ctx=canvas.getContext('2d');
   const bottle=new Image();bottle.src=poster(scent);
-  const emblem=new Image();emblem.src='assets/motifs/'+scent.slug+'.webp';
-  await Promise.all([bottle.decode(),emblem.decode()]);
+  await bottle.decode();
   const sample=document.createElement('canvas');
   sample.width=88;sample.height=112;
   const sampler=sample.getContext('2d');
@@ -31,17 +30,15 @@ export async function fallback(view,scent){
     ctx.fillStyle='#1b2b4a49';ctx.beginPath();
     ctx.ellipse(0,H*(portrait?.286:.28),size*.46,size*.043,0,0,Math.PI*2);ctx.fill();
     if(f.gate){
-      ctx.save();ctx.globalAlpha=f.gate;
+      ctx.save();
+      ctx.translate(0,H*((portrait?-.08:-.01)+f.lift*.035));
       for(let j=0;j<4;j++){
         const radius=size*.15*Math.pow(1.75,j+f.progress*3);
+        ctx.globalAlpha=f.gate*Math.min(1,Math.max(0,(radius/size-.35)*4));
         ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);
         ctx.lineWidth=radius*.11;ctx.strokeStyle=scent.light;ctx.shadowBlur=22;
         ctx.shadowColor='#fff';ctx.stroke();ctx.lineWidth=radius*.026;ctx.strokeStyle='#fff4c4';ctx.stroke();
       }
-      const diameter=size*(.46+.36*f.progress);
-      ctx.rotate(.12*Math.sin(f.time));
-      ctx.shadowBlur=0;
-      ctx.drawImage(emblem,-diameter/2,-diameter/2,diameter,diameter);
       ctx.restore();
     }
     ctx.rotate(f.roll+.064*Math.sin(f.time)*f.lift);

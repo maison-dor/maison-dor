@@ -15,3 +15,41 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Reserve the film from first paint, before the store's scripts load.
+   If scripting is disabled or never starts, keep the original photo usable. */
+@media (scripting: enabled) {
+  main .dar-beam:has(> .dar-hero-swap),
+  main .grid > div:has(> .dar-interactive-photo img[alt^="MAISON D’OR "]) {
+    --film-height:clamp(470px,67svh,600px);
+    position:relative;
+  }
+  @media (max-width:540px) {
+    main .grid > div:has(> .dar-interactive-photo img[alt^="MAISON D’OR "]) {
+      --film-height:clamp(385px,61svh,570px);
+    }
+  }
+  main .dar-beam:has(> .dar-hero-swap) {
+    --film-height:clamp(350px,58svh,615px);
+  }
+  main :is(.dar-beam:has(> .dar-hero-swap),.grid > div:has(> .dar-interactive-photo img[alt^="MAISON D’OR "])):not(.dar-film-on,.dar-film-off,.dar-film-failed) {
+    visibility:hidden;
+    animation:dar-photo-recovery 1ms 30s forwards;
+  }
+  main :is(.dar-beam:has(> .dar-hero-swap),.grid > div:has(> .dar-interactive-photo img[alt^="MAISON D’OR "])):not(.dar-film-on,.dar-film-off,.dar-film-failed)::after {
+    content:"";position:absolute;inset:0 0 auto;visibility:visible;
+    height:var(--film-height);border-radius:24px;pointer-events:none;
+    background:url(/maison-dor/experience/assets/monogram.svg) center / 56px auto no-repeat,
+      radial-gradient(ellipse at center,#392821,#1c1511 50%,#0e0c09);
+    box-shadow:inset 0 0 0 1px #d8b96a55;
+    animation:dar-poster-recovery 1ms 30s forwards;
+  }
+  main .dar-beam:not(.dar-film-on,.dar-film-failed) > .dar-hero-swap {
+    height:calc(var(--film-height) + 51px);overflow:hidden;
+  }
+  main .grid > div:not(.dar-film-on,.dar-film-off,.dar-film-failed) > .dar-interactive-photo:has(img[alt^="MAISON D’OR "]) {
+    height:calc(var(--film-height) + 17px)!important;
+  }
+}
+@keyframes dar-photo-recovery {to{visibility:visible}}
+@keyframes dar-poster-recovery {to{visibility:hidden}}

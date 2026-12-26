@@ -1,4 +1,3 @@
-import {motif} from './motifs.js';
 import * as T from './vendor/three.module.min.js';
 
 const TAU=Math.PI*2;
@@ -113,67 +112,11 @@ export function shards(scene){
   };
 }
 
-export function jasmine(){
-  const flower=new T.Group();
-  const petal=new T.PlaneGeometry(1,1,24,30);
-  const position=petal.attributes.position;
-  for(let i=0;i<position.count;i++){
-    const u=position.getX(i)*2,v=position.getY(i)+.5;
-    const w=Math.pow(Math.sin(v*Math.PI),.54)*(.22+.31*v);
-    position.setXYZ(i,u*w+.105*v*v,.94*v+.04,
-      .16*Math.sin(v*Math.PI)+w*(u*u*.29+u*.16)+.014*Math.cos(u*8)*v);
-  }
-  petal.computeVertexNormals();
-  const ivory=new T.ShaderMaterial({
-    side:T.DoubleSide,
-    vertexShader:`
-      varying vec3 n;
-      varying vec2 coord;
-      void main(){
-        n=normalMatrix*normal;coord=uv;
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-      }`,
-    fragmentShader:`
-      varying vec3 n;
-      varying vec2 coord;
-      void main(){
-        float x=coord.x-.5,y=coord.y;
-        float shade=dot(normalize(n),normalize(vec3(.84,.72,.56)));
-        float vein=.018*sin(x*78.+y*4.)+.025*sin(x*29.);
-        vec3 white=mix(vec3(.66,.65,.68),vec3(1.09,1.06,1.01),.44+.61*shade);
-        white+=vein+.08*y+.028*exp(-abs(x)*43.);
-        vec3 base=mix(vec3(.62,.31,.05),vec3(1.,.797,.4),smoothstep(.0,.18,y));
-        gl_FragColor=vec4(mix(base,white,smoothstep(.04,.38,y)),1.);
-      }`
-  });
-  for(let i=0;i<7;i++){
-    const leaf=mesh(flower,petal,ivory);
-    leaf.rotation.set(.16+.11*Math.cos(i*3),-.06,i*TAU/7,'ZXY');
-    leaf.scale.y=.94+.12*Math.sin(1.9*i);
-  }
-  const center=new T.MeshBasicMaterial({color:0xb76c18});
-  const yellow=new T.MeshBasicMaterial({color:0xffcb55});
-  const tip=new T.SphereGeometry(.033,9,7);
-  const filament=new T.CylinderGeometry(.008,.015,.21,5);
-  for(let i=0;i<17;i++){
-    const a=2.4*i,r=Math.sqrt(i)*.041;
-    const pos=new T.Vector3(r*Math.cos(a),r*Math.sin(a),.31-r*.45);
-    const stem=mesh(flower,filament,yellow);
-    stem.position.copy(pos).multiplyScalar(.64);
-    stem.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),pos.clone().normalize());
-    const stamen=mesh(flower,tip,i%3?center:yellow);
-    stamen.position.copy(pos);stamen.scale.set(.74,1.31,1);stamen.rotation.z=a;
-  }
-  return flower;
-}
-
 export function portal(scene,scent){
   const root=new T.Group();
   scene.add(root);
   const ice=iceMaterial.clone(), gold=new T.MeshBasicMaterial({color:scent.light,transparent:true});
   const light=new T.MeshBasicMaterial({color:0xfff9d5,transparent:true});
-  const bloom=motif(scent,jasmine);
-  root.add(bloom);
   const rings=[];
   for(let i=0;i<4;i++){
     const ring=new T.Group();
@@ -198,9 +141,6 @@ export function portal(scene,scent){
   return (time,fraction,amount)=>{
     root.visible=amount>.001;
     if(!root.visible)return;
-    bloom.rotation.set(.22*Math.cos(time*.5),.44*Math.sin(time*.7),.16*Math.sin(time*.8)+.4*(fraction-.5));
-    bloom.scale.setScalar(.001+amount*amount*(.54+fraction*.53)*Math.min(1,innerWidth/innerHeight*1.67));
-    bloom.position.y=innerWidth<=innerHeight?-.10:0;
     ice.uniforms.opacity.value=amount;gold.opacity=amount;light.opacity=amount;
     rings.forEach((ring,i)=>{
       ring.userData.glow.material.uniforms.amount.value=amount;

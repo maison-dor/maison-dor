@@ -1,3 +1,4 @@
+import {setIngredients,renderIngredients} from './ingredients.js';
 import {fragrances,findScent,defaultScent} from './catalog.js';
 const options=new URLSearchParams(location.search);
 const carousel=options.has('collection');
@@ -28,6 +29,7 @@ function displayScent(){
   const {name,nameAr,notes,notesAr,slug,background,concentration,descAr}=scent;
   document.title=nameAr+' | عطور ميزن دور';
   root.dataset.scent=slug;
+  setIngredients(scent);
   root.classList.toggle('themed',!!background);
   if(!background){
     const source=get('alps').querySelector('source'),img=get('alps').querySelector('img');
@@ -75,6 +77,7 @@ function keyframes(t){
     dissolve:pulse(.563,.662,.793,.879),scatter:pulse(.652,.753,.754,.835)};
 }
 function titleState(frame){
+  renderIngredients(t,time,smooth);
   const index=t<.19||t>=.901?0:t<.394?1:t<.562?2:3;
   if(index!==chapter){
     chapter=index;
@@ -229,14 +232,14 @@ function animate(now){
 async function createEngine(item){
   if(gl){
     try{
-      const {makeWorld}=await import('./world.js');
+      const {makeWorld}=await import('./world.js?notes=2');
       return await makeWorld(view,gl,item,engine);
     }catch(error){
       console.warn('Using lightweight perfume scene',error);
       gl=null;view.style.opacity=0;
     }
   }
-  const {fallback}=await import('./fallback.js');
+  const {fallback}=await import('./fallback.js?notes=2');
   return await fallback(view,item);
 }
 async function select(item){
