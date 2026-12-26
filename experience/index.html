@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ياسمين كريستال | عطور ميزن دور</title>
+  <link rel="icon" href="assets/monogram.svg">
+  <script>if(new URLSearchParams(location.search).has('embedded'))document.documentElement.classList.add('embedded')</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage" aria-label="تجربة عطر ياسمين كريستال">
+    <picture id="alps">
+      <source media="(max-aspect-ratio: 1/1)" data-srcset="assets/alps-phone.png">
+      <img data-src="assets/alps.png" alt="">
+    </picture>
+    <div id="setting" aria-hidden="true"></div>
+    <div id="mist"></div>
+    <div id="shade"></div>
+    <canvas id="view" aria-label="زجاجة ياسمين كريستال ثلاثية الأبعاد، اسحب أفقياً لتدويرها"></canvas>
+    <div id="flash"></div>
+    <header>
+      <a href="./?play" id="expand" target="_top" aria-label="تكبير العرض" title="تكبير العرض"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></a>
+      <a class="brand" href="../" aria-label="صفحة ياسمين كريستال في المتجر">
+        <img src="assets/monogram.svg" alt="" width="43" height="48">
+        <span>MAISON D’OR<small>PARFUMS</small></span>
+      </a>
+      <button id="info" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24"><path d="M9 2h6v4H9zM10 6v3m4-3v3M5 10q0-1 1-1h12q1 0 1 1v10q0 1-1 1H6q-1 0-1-1ZM9 13h6v4H9z"/></svg>تفاصيل العطر
+      </button>
+    </header>
+    <section class="titles" aria-live="polite">
+      <div class="copy active">
+        <span class="over" lang="fr">EAU DE PARFUM</span>
+        <h1>ياسمين كريستال</h1>
+        <span class="eng" lang="en">Crystal Jasmine</span>
+      </div>
+      <div class="copy" aria-hidden="true">
+        <span class="over">افتتاحية العطر</span><h2>البرغموت</h2><span class="eng" lang="en">Bergamot</span>
+      </div>
+      <div class="copy" aria-hidden="true">
+        <span class="over">قلب العطر</span><h2>الياسمين</h2><span class="eng" lang="en">Jasmine</span>
+      </div>
+      <div class="copy" aria-hidden="true">
+        <span class="over">قاعدة العطر</span><h2>خشب الأرز</h2><span class="eng" lang="en">Cedarwood</span>
+      </div>
+    </section>
+    <nav id="chapters" aria-label="مشاهد العطر">
+      <div class="track"><i></i></div>
+      <button aria-label="بداية العرض" aria-current="step">01</button>
+      <button aria-label="البرغموت">02</button>
+      <button aria-label="الياسمين">03</button>
+      <button aria-label="خشب الأرز">04</button>
+    </nav>
+    <footer>
+      <button id="sound" aria-label="تشغيل الصوت" aria-pressed="false">
+        <span class="round wave"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="action">الصوت</span>
+      </button>
+      <button id="next">
+        <span>مرّر للاستكشاف</span>
+        <svg viewBox="0 0 24 24"><path d="M6 5l6 6 6-6M6 12l6 6 6-6"/></svg>
+      </button>
+      <button id="play" aria-label="تشغيل العرض">
+        <span class="action">تشغيل العرض</span>
+        <span class="round">
+          <svg viewBox="0 0 24 24"><path class="play" d="M7 4.5L19 12 7 19.5Z"/><path class="pause" d="M8 5v14m8-14v14"/><path class="restart" d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg>
+        </span>
+      </button>
+    </footer>
+    <div id="veil"></div>
+    <input type="range" min="0" max="1000" value="0" aria-label="تقدّم عرض العطر" id="progress">
+  </main>
+  <dialog aria-labelledby="fragrance">
+    <button id="close" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <img alt="" src="assets/monogram.svg" width="44">
+    <p class="small" lang="en">MAISON D’OR</p>
+    <h2 id="fragrance">ياسمين كريستال</h2>
+    <p class="eng" lang="fr">Eau de Parfum</p>
+    <p class="desc">يفتتحه البرغموت بلمسة حمضية، ثم يتفتّح الياسمين الأبيض على دفء خشب الأرز.</p>
+    <div class="sizes">٥٠ مل &nbsp; · &nbsp; ١٠٠ مل</div>
+    <a href="../" class="shop">صفحة العطر في المتجر</a>
+    <small>تصميم الزجاجة توضيحي</small>
+  </dialog>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
